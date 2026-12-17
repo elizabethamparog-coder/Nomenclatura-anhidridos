@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomenclatura de Anhídridos - U.E. Silvio Sossa Aparicio</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb, #0ea5e9);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    header p { font-size: 0.92rem; opacity: 0.95; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .tab-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card h2 { font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .card h3 { font-size: 1.05rem; color: #0f172a; margin: 12px 0 6px; }
+
+    .highlight-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .highlight-box.warning {
+      background: #fffbeb;
+      border-left-color: var(--warning);
+    }
+
+    .formula {
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.05em;
+      white-space: nowrap;
+    }
+    /* Los subíndices deben verse claramente más pequeños que los símbolos. */
+    .formula sub, sub {
+      font-size: 0.62em;
+      line-height: 0;
+      vertical-align: sub;
+      position: static;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 600px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #1e40af; color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Sub-tabs Wordwall */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .sub-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--purple);
+      background: #fff;
+      color: var(--purple);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-btn.active { background: var(--purple); color: #fff; }
+
+    /* Ruleta: rueda completa con todas las fórmulas visibles */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .wheel-pointer {
+      font-size: 2.2rem;
+      color: #dc2626;
+      line-height: 1;
+      margin-bottom: -12px;
+      z-index: 3;
+      text-shadow: 0 2px 3px rgba(0,0,0,.18);
+    }
+    .wheel-stage {
+      position: relative;
+      width: min( min(560px, 88vw), 560px );
+      aspect-ratio: 1 / 1;
+      margin: 8px auto 16px;
+    }
+    #wheelCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 8px solid #1e40af;
+      box-shadow: 0 8px 24px rgba(15,23,42,.18);
+      transform: rotate(0deg);
+      transition: transform 5s cubic-bezier(.12,.72,.12,1);
+      background: #fff;
+    }
+    .wheel-hub {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 17%; height: 17%;
+      transform: translate(-50%,-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #bfdbfe 65%, #2563eb);
+      border: 5px solid #1e40af;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      pointer-events: none;
+    }
+    .wheel-result {
+      width: 100%;
+      max-width: 650px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-weight: 700;
+      margin: 0 auto 12px;
+      min-height: 48px;
+    }
+    .wheel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn:active { transform: scale(0.98); }
+    .btn.secondary { background: var(--purple); }
+    .btn.success { background: var(--success); }
+
+    /* Unir parejas */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-item {
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .match-item.selected { border-color: var(--primary); background: #dbeafe; }
+    .match-item.matched { border-color: var(--success); background: #dcfce7; color: #166534; pointer-events: none; }
+    .match-item.wrong { border-color: var(--danger); background: #fee2e2; }
+
+    /* Abre la caja */
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mystery-box {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+      transition: transform 0.2s;
+    }
+    .mystery-box:hover { transform: translateY(-3px); }
+    .mystery-box.opened { background: #dcfce7; color: #166534; border: 2px solid var(--success); font-size: 0.9rem; padding: 12px 8px; }
+
+    /* Froggy Jumps (Educaplay) */
+    .frog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ecfdf5;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .pond {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .lily-track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding: 0 6px;
+    }
+    .lily {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.3s;
+    }
+    .lily.current { transform: scale(1.25); background: #4ade80; box-shadow: 0 0 12px #fff; }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .opt-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .opt-btn:hover { opacity: 0.92; }
+    .opt-btn:active { transform: scale(0.97); }
+    .c-red { background: #e11d48; }
+    .c-blue { background: #2563eb; }
+    .c-amber { background: #d97706; }
+    .c-green { background: #16a34a; }
+
+    /* Kahoot Timer Bar */
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #eab308, #dc2626);
+      transition: width 1s linear;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+    .feedback.ok { display: block; background: #dcfce7; color: #166534; }
+    .feedback.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    .score-banner {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #ede9fe, #dbeafe);
+      border-radius: 14px;
+    }
+    .medal { font-size: 3.5rem; }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .options-grid { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧪 Nomenclatura de Anhídridos (Óxidos Ácidos)</h1>
+    <p>Unidad Educativa "Silvio Sossa Aparicio" • Prof. Elizabeth Amparo Gonzales Claros</p>
+  </header>
+
+  <div class="container">
+    <nav class="tabs">
+      <button class="tab-btn active" type="button" onclick="showTab('aprende', this)">📘 1. Aprende</button>
+      <button class="tab-btn" type="button" onclick="showTab('wordwall', this)">🎡 2. Wordwall</button>
+      <button class="tab-btn" type="button" onclick="showTab('educaplay', this)">🐸 3. Educaplay</button>
+      <button class="tab-btn" type="button" onclick="showTab('kahoot', this)">🏆 4. Evaluación (Kahoot!)</button>
+    </nav>
+
+    <!-- SECCIÓN 1: APRENDE -->
+    <section id="aprende" class="section active">
+      <div class="card">
+        <h2>¿Qué son los Anhídridos u Óxidos Ácidos?</h2>
+        <p>Son compuestos binarios que resultan de la combinación química de un <strong>no metal</strong> con el <strong>oxígeno</strong> (con valencia −2).</p>
+        <div class="highlight-box">
+          <strong>📌 Nota fundamental (Bolivia y Latinoamérica):</strong> La <strong>Nomenclatura Clásica</strong> y la <strong>Nomenclatura Tradicional</strong> son exactamente la misma. Ambas emplean la palabra <em>"anhídrido"</em> seguida de los prefijos y sufijos <em>hipo-...-oso</em>, <em>-oso</em>, <em>-ico</em> y <em>per-...-ico</em> según la valencia del no metal.
+        </div>
+        <div class="highlight-box warning">
+          <strong>✍️ Regla IUPAC aplicada en nuestros textos:</strong> Conservamos la vocal <strong>"a"</strong> en los prefijos numéricos <strong>pentaóxido</strong> y <strong>heptaóxido</strong> (por ejemplo: <em>pentaóxido de dinitrógeno</em>, <em>heptaóxido de dicloro</em>).
+        </div>
+
+        <h3>Resumen de los 3 sistemas de nomenclatura</h3>
+        <p><strong>1. Clásica o Tradicional:</strong> Anhídrido + (hipo-/per-) + raíz del no metal + (-oso/-ico).</p>
+        <p><strong>2. Stock:</strong> Óxido de + [no metal] + (valencia en números romanos).</p>
+        <p><strong>3. IUPAC (Sistemática):</strong> (prefijo numérico)óxido de (prefijo numérico)[no metal].</p>
+      </div>
+
+      <div class="card">
+        <h2>Tabla Resumen Filtrable</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" type="button" onclick="filterTable('todos', this)">Todos</button>
+          <button class="filter-btn" type="button" onclick="filterTable('halógenos', this)">Halógenos (Cl, Br, I)</button>
+          <button class="filter-btn" type="button" onclick="filterTable('anfígenos', this)">Anfígenos (S)</button>
+          <button class="filter-btn" type="button" onclick="filterTable('nitrogenoides', this)">Nitrogenoides (N, P)</button>
+          <button class="filter-btn" type="button" onclick="filterTable('carbonoides', this)">Carbonoides (C)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fórmula</th>
+                <th>Clásica / Tradicional</th>
+                <th>Stock</th>
+                <th>IUPAC</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: WORDWALL -->
+    <section id="wordwall" class="section">
+      <div class="card">
+        <h2>Actividades Interactivas (Estilo Wordwall)</h2>
+        <p>El mismo contenido de anhídridos transformado en tres formatos de juego:</p>
+        <div class="sub-tabs" style="margin-top:12px;">
+          <button class="sub-btn active" type="button" onclick="showWordwall('ruleta', this)">🎡 Ruleta del azar</button>
+          <button class="sub-btn" type="button" onclick="showWordwall('parejas', this)">🔗 Une las correspondencias</button>
+          <button class="sub-btn" type="button" onclick="showWordwall('cajas', this)">🎁 Abre la caja</button>
+        </div>
+
+        <!-- Ruleta -->
+        <div id="ww-ruleta" class="ww-panel wheel-wrap">
+          <p style="margin-bottom:8px;">Gira la ruleta: las <strong>12 fórmulas</strong> están distribuidas en los sectores.</p>
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div class="wheel-stage">
+            <canvas id="wheelCanvas" width="700" height="700" role="img" aria-label="Ruleta con todas las fórmulas de anhídridos"></canvas>
+            <div class="wheel-hub" aria-hidden="true"></div>
+          </div>
+          <div id="wheelResult" class="wheel-result" aria-live="polite">Presiona «Girar ruleta» para seleccionar una fórmula.</div>
+          <div class="wheel-actions">
+            <button class="btn" id="spinButton" type="button" onclick="spinWheel()">Girar Ruleta</button>
+            <button class="btn secondary" type="button" onclick="revealWheel()">Mostrar Nombres</button>
+          </div>
+          <div id="wheelInfo" class="highlight-box" style="margin-top:14px; text-align:left; display:none; width:100%;"></div>
+        </div>
+
+        <!-- Parejas -->
+        <div id="ww-parejas" class="ww-panel" style="display:none;">
+          <p>Selecciona una <strong>fórmula</strong> y luego su nombre correcto en <strong>Nomenclatura Clásica / Tradicional</strong>:</p>
+          <div class="match-grid">
+            <div class="match-col" id="matchFormulas"></div>
+            <div class="match-col" id="matchNames"></div>
+          </div>
+          <div id="matchFeedback" class="feedback"></div>
+          <div style="text-align:center; margin-top:12px;">
+            <button class="btn" type="button" onclick="initMatching()">Reiniciar Parejas</button>
+          </div>
+        </div>
+
+        <!-- Abre la caja -->
+        <div id="ww-cajas" class="ww-panel" style="display:none;">
+          <p>Haz clic en cada caja numerada para descubrir el anhídrido y sus 3 nomenclaturas:</p>
+          <div class="boxes-grid" id="boxesGrid"></div>
+          <div style="text-align:center; margin-top:14px;">
+            <button class="btn" type="button" onclick="initBoxes()">Cerrar y Mezclar Cajas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EDUCAPLAY (FROGGY JUMPS) -->
+    <section id="educaplay" class="section">
+      <div class="card">
+        <h2>🐸 La Rana Química (Estilo Educaplay - Froggy Jumps)</h2>
+        <p>Ayuda a la rana a cruzar el estanque respondiendo correctamente antes de quedarte sin vidas.</p>
+        <div class="frog-header">
+          <span id="frogLives">❤️ Vidas: 3</span>
+          <span id="frogProgress">Nenúfar: 1 / 6</span>
+          <span id="frogScore">⭐ Puntos: 0</span>
+        </div>
+        <div class="pond">
+          <div id="frogQuestion" style="font-size:1.15rem; font-weight:700;"></div>
+          <div class="lily-track" id="lilyTrack"></div>
+        </div>
+        <div class="options-grid" id="frogOptions"></div>
+        <div id="frogFeedback" class="feedback"></div>
+        <div style="text-align:center; margin-top:14px;">
+          <button class="btn success" type="button" onclick="initFrog()">Reiniciar Juego</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: KAHOOT! -->
+    <section id="kahoot" class="section">
+      <div class="card">
+        <h2>🏆 Evaluación Final (Estilo Kahoot!)</h2>
+        <p>10 preguntas contra reloj. ¡Mientras más rápido respondas, más puntos obtienes!</p>
+        <div id="kahootStart" style="text-align:center; margin:20px 0;">
+          <button class="btn" type="button" style="font-size:1.1rem; padding:14px 28px;" onclick="startKahoot()">Comenzar Evaluación</button>
+        </div>
+        <div id="kahootPlay" style="display:none;">
+          <div class="frog-header">
+            <span id="kQNum">Pregunta 1 / 10</span>
+            <span id="kTimer">⏱️ 15s</span>
+            <span id="kScore">Puntos: 0</span>
+          </div>
+          <div class="timer-bar-wrap"><div class="timer-bar" id="kTimerBar"></div></div>
+          <h3 id="kQuestion" style="text-align:center; font-size:1.2rem; margin:14px 0;"></h3>
+          <div class="options-grid" id="kOptions"></div>
+          <div id="kFeedback" class="feedback"></div>
+        </div>
+        <div id="kahootResult" style="display:none;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DATA = [
+      { f: 'Cl2O', html: 'Cl<sub>2</sub>O', grupo: 'halógenos', clasica: 'Anhídrido hipocloroso', stock: 'Óxido de cloro (I)', iupac: 'Monóxido de dicloro' },
+      { f: 'Cl2O3', html: 'Cl<sub>2</sub>O<sub>3</sub>', grupo: 'halógenos', clasica: 'Anhídrido cloroso', stock: 'Óxido de cloro (III)', iupac: 'Trióxido de dicloro' },
+      { f: 'Cl2O5', html: 'Cl<sub>2</sub>O<sub>5</sub>', grupo: 'halógenos', clasica: 'Anhídrido clórico', stock: 'Óxido de cloro (V)', iupac: 'Pentaóxido de dicloro' },
+      { f: 'Cl2O7', html: 'Cl<sub>2</sub>O<sub>7</sub>', grupo: 'halógenos', clasica: 'Anhídrido perclórico', stock: 'Óxido de cloro (VII)', iupac: 'Heptaóxido de dicloro' },
+      { f: 'Br2O5', html: 'Br<sub>2</sub>O<sub>5</sub>', grupo: 'halógenos', clasica: 'Anhídrido brómico', stock: 'Óxido de bromo (V)', iupac: 'Pentaóxido de dibromo' },
+      { f: 'I2O7', html: 'I<sub>2</sub>O<sub>7</sub>', grupo: 'halógenos', clasica: 'Anhídrido peryódico', stock: 'Óxido de yodo (VII)', iupac: 'Heptaóxido de diyodo' },
+      { f: 'SO2', html: 'SO<sub>2</sub>', grupo: 'anfígenos', clasica: 'Anhídrido sulfuroso', stock: 'Óxido de azufre (IV)', iupac: 'Dióxido de azufre' },
+      { f: 'SO3', html: 'SO<sub>3</sub>', grupo: 'anfígenos', clasica: 'Anhídrido sulfúrico', stock: 'Óxido de azufre (VI)', iupac: 'Trióxido de azufre' },
+      { f: 'N2O3', html: 'N<sub>2</sub>O<sub>3</sub>', grupo: 'nitrogenoides', clasica: 'Anhídrido nitroso', stock: 'Óxido de nitrógeno (III)', iupac: 'Trióxido de dinitrógeno' },
+      { f: 'N2O5', html: 'N<sub>2</sub>O<sub>5</sub>', grupo: 'nitrogenoides', clasica: 'Anhídrido nítrico', stock: 'Óxido de nitrógeno (V)', iupac: 'Pentaóxido de dinitrógeno' },
+      { f: 'P2O5', html: 'P<sub>2</sub>O<sub>5</sub>', grupo: 'nitrogenoides', clasica: 'Anhídrido fosfórico', stock: 'Óxido de fósforo (V)', iupac: 'Pentaóxido de difósforo' },
+      { f: 'CO2', html: 'CO<sub>2</sub>', grupo: 'carbonoides', clasica: 'Anhídrido carbónico', stock: 'Óxido de carbono (IV)', iupac: 'Dióxido de carbono' }
+    ];
+
+    // Navegación principal
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Tabla filtrable
+    function renderTable(grupo = 'todos') {
+      const tbody = document.getElementById('tableBody');
+      const items = grupo === 'todos' ? DATA : DATA.filter(d => d.grupo === grupo);
+      tbody.innerHTML = items.map(d => `
+        <tr>
+          <td><span class="formula">${d.html}</span></td>
+          <td>${d.clasica}</td>
+          <td>${d.stock}</td>
+          <td>${d.iupac}</td>
+        </tr>
+      `).join('');
+    }
+    function filterTable(grupo, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable(grupo);
+    }
+
+    // Wordwall sub-tabs
+    function showWordwall(id, btn) {
+      document.querySelectorAll('.ww-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('ww-' + id).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    // Ruleta: dibuja todos los sectores y alinea el resultado con el puntero.
+    let currentWheel = DATA[0];
+    let wheelAngle = 0;
+    let isSpinning = false;
+    const wheelColors = ['#dbeafe','#bfdbfe','#e0e7ff','#c7d2fe','#fce7f3','#fbcfe8',
+                         '#dcfce7','#bbf7d0','#fef3c7','#fde68a','#fee2e2','#fecaca'];
+
+    // Dibuja la fórmula en la ruleta con los números como subíndices reales.
+    function drawWheelFormula(ctx, formula) {
+      const baseFont = 27;
+      const subFont = 17;
+      const parts = String(formula).match(/[A-Za-z]+|\d+/g) || [String(formula)];
+      let totalWidth = 0;
+      parts.forEach(part => {
+        const isNumber = /^\d+$/.test(part);
+        ctx.font = `bold ${isNumber ? subFont : baseFont}px Segoe UI, Arial, sans-serif`;
+        totalWidth += ctx.measureText(part).width;
+      });
+      let x = -totalWidth / 2;
+      parts.forEach(part => {
+        const isNumber = /^\d+$/.test(part);
+        ctx.font = `bold ${isNumber ? subFont : baseFont}px Segoe UI, Arial, sans-serif`;
+        ctx.textBaseline = 'middle';
+        const y = isNumber ? 6 : 0;
+        ctx.fillText(part, x, y);
+        x += ctx.measureText(part).width;
+      });
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheelCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cx = size / 2, cy = size / 2;
+      const radius = size / 2 - 10;
+      const slice = (Math.PI * 2) / DATA.length;
+      ctx.clearRect(0, 0, size, size);
+
+      DATA.forEach((item, i) => {
+        const start = -Math.PI / 2 + i * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+        ctx.strokeStyle = '#1e40af';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Etiqueta horizontal/legible en cada sector.
+        const mid = start + slice / 2;
+        const labelRadius = radius * 0.69;
+        const tx = cx + Math.cos(mid) * labelRadius;
+        const ty = cy + Math.sin(mid) * labelRadius;
+        ctx.save();
+        ctx.translate(tx, ty);
+        let rotation = mid + Math.PI / 2;
+        if (mid > Math.PI / 2 && mid < Math.PI * 1.5) rotation += Math.PI;
+        ctx.rotate(rotation);
+        ctx.fillStyle = '#172554';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        drawWheelFormula(ctx, item.f);
+        ctx.restore();
+      });
+
+      // Borde exterior y centro.
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = '#1e40af';
+      ctx.lineWidth = 8;
+      ctx.stroke();
+    }
+
+    function spinWheel() {
+      if (isSpinning || !DATA.length) return;
+      isSpinning = true;
+      const button = document.getElementById('spinButton');
+      const info = document.getElementById('wheelInfo');
+      const result = document.getElementById('wheelResult');
+      const canvas = document.getElementById('wheelCanvas');
+      info.style.display = 'none';
+      result.textContent = 'La ruleta está girando…';
+      button.disabled = true;
+
+      // Elegir sector y calcular el giro para que su centro termine bajo el puntero.
+      const chosenIndex = Math.floor(Math.random() * DATA.length);
+      currentWheel = DATA[chosenIndex];
+      const sliceDeg = 360 / DATA.length;
+      const centerDeg = chosenIndex * sliceDeg + sliceDeg / 2;
+      const targetWithinTurn = (360 - centerDeg) % 360;
+      const currentMod = ((wheelAngle % 360) + 360) % 360;
+      const correction = (targetWithinTurn - currentMod + 360) % 360;
+      wheelAngle += 360 * 6 + correction;
+      canvas.style.transform = `rotate(${wheelAngle}deg)`;
+
+      const onDone = () => {
+        canvas.removeEventListener('transitionend', onDone);
+        isSpinning = false;
+        button.disabled = false;
+        result.innerHTML = `Fórmula seleccionada: <span class="formula">${currentWheel.html}</span>`;
+      };
+      canvas.addEventListener('transitionend', onDone);
+      // Respaldo para navegadores que no disparen transitionend.
+      setTimeout(() => {
+        if (isSpinning) onDone();
+      }, 5300);
+    }
+
+    function revealWheel() {
+      if (!currentWheel) return;
+      const info = document.getElementById('wheelInfo');
+      info.innerHTML = `
+        <strong>Fórmula:</strong> <span class="formula">${currentWheel.html}</span><br>
+        <strong>Clásica / Tradicional:</strong> ${currentWheel.clasica}<br>
+        <strong>Stock:</strong> ${currentWheel.stock}<br>
+        <strong>IUPAC:</strong> ${currentWheel.iupac}
+      `;
+      info.style.display = 'block';
+    }
+
+    // Unir parejas
+    let selectedFormula = null;
+    let matchedCount = 0;
+    function initMatching() {
+      selectedFormula = null;
+      matchedCount = 0;
+      document.getElementById('matchFeedback').className = 'feedback';
+      const subset = [...DATA].sort(() => Math.random() - 0.5).slice(0, 5);
+      const colF = document.getElementById('matchFormulas');
+      const colN = document.getElementById('matchNames');
+      colF.innerHTML = '';
+      colN.innerHTML = '';
+      subset.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'match-item';
+        el.innerHTML = item.html;
+        el.dataset.key = item.f;
+        el.onclick = () => {
+          document.querySelectorAll('#matchFormulas .match-item').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedFormula = item.f;
+        };
+        colF.appendChild(el);
+      });
+      [...subset].sort(() => Math.random() - 0.5).forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'match-item';
+        el.textContent = item.clasica;
+        el.dataset.key = item.f;
+        el.onclick = () => {
+          if (!selectedFormula) return;
+          const fb = document.getElementById('matchFeedback');
+          if (selectedFormula === item.f) {
+            el.classList.add('matched');
+            document.querySelector(`#matchFormulas .match-item[data-key="${item.f}"]`).classList.add('matched');
+            fb.className = 'feedback ok';
+            fb.textContent = '✅ ¡Pareja correcta!';
+            matchedCount++;
+            selectedFormula = null;
+            if (matchedCount === 5) fb.textContent = '🎉 ¡Excelente! Completaste todas las parejas.';
+          } else {
+            el.classList.add('wrong');
+            fb.className = 'feedback err';
+            fb.textContent = '❌ No coincide, intenta de nuevo.';
+            setTimeout(() => el.classList.remove('wrong'), 500);
+          }
+        };
+        colN.appendChild(el);
+      });
+    }
+
+    // Abre la caja
+    function initBoxes() {
+      const grid = document.getElementById('boxesGrid');
+      const items = [...DATA].sort(() => Math.random() - 0.5).slice(0, 6);
+      grid.innerHTML = '';
+      items.forEach((item, i) => {
+        const box = document.createElement('div');
+        box.className = 'mystery-box';
+        box.textContent = i + 1;
+        box.onclick = () => {
+          if (box.classList.contains('opened')) return;
+          box.classList.add('opened');
+          box.innerHTML = `<div style="font-size:1.1rem;">${item.html}</div>
+            <div style="margin-top:4px;">${item.clasica}</div>
+            <div style="font-size:0.8rem; color:#0f172a;">${item.stock}</div>
+            <div style="font-size:0.8rem; color:#1e40af;">${item.iupac}</div>`;
+        };
+        grid.appendChild(box);
+      });
+    }
+
+    // Froggy Jumps (Educaplay)
+    const FROG_Q = [
+      { q: '¿Cuál es el nombre IUPAC de Cl2O7?', opts: ['Heptaóxido de dicloro', 'Heptóxido de cloro', 'Anhídrido perclórico', 'Óxido de cloro (VII)'], ans: 0 },
+      { q: '¿Cuál es el nombre Clásico / Tradicional de SO2?', opts: ['Anhídrido sulfúrico', 'Anhídrido sulfuroso', 'Dióxido de azufre', 'Óxido de azufre (II)'], ans: 1 },
+      { q: '¿Cuál es la fórmula del anhídrido nítrico?', opts: ['N2O3', 'NO', 'N2O5', 'N2O'], ans: 2 },
+      { q: 'En Nomenclatura Stock, P2O5 se nombra:', opts: ['Pentaóxido de difósforo', 'Óxido de fósforo (III)', 'Anhídrido fosforoso', 'Óxido de fósforo (V)'], ans: 3 },
+      { q: '¿Cuál es el nombre IUPAC de N2O5?', opts: ['Pentaóxido de dinitrógeno', 'Trióxido de dinitrógeno', 'Anhídrido nítrico', 'Óxido de nitrógeno (V)'], ans: 0 },
+      { q: '¿Cuál es el nombre Clásico / Tradicional de Cl2O?', opts: ['Anhídrido cloroso', 'Anhídrido hipocloroso', 'Anhídrido clórico', 'Monóxido de dicloro'], ans: 1 }
+    ];
+    let fIdx = 0, fLives = 3, fScore = 0;
+    function initFrog() {
+      fIdx = 0; fLives = 3; fScore = 0;
+      document.getElementById('frogFeedback').className = 'feedback';
+      renderFrog();
+    }
+    function renderFrog() {
+      document.getElementById('frogLives').textContent = `❤️ Vidas: ${fLives}`;
+      document.getElementById('frogProgress').textContent = `Nenúfar: ${Math.min(fIdx + 1, FROG_Q.length)} / ${FROG_Q.length}`;
+      document.getElementById('frogScore').textContent = `⭐ Puntos: ${fScore}`;
+      const track = document.getElementById('lilyTrack');
+      track.innerHTML = '';
+      for (let i = 0; i < FROG_Q.length; i++) {
+        const l = document.createElement('div');
+        l.className = 'lily' + (i === fIdx ? ' current' : '');
+        l.textContent = i === fIdx ? '🐸' : (i < fIdx ? '✔' : '');
+        track.appendChild(l);
+      }
+      const q = FROG_Q[fIdx];
+      document.getElementById('frogQuestion').textContent = q.q;
+      const colors = ['c-red', 'c-blue', 'c-amber', 'c-green'];
+      const optBox = document.getElementById('frogOptions');
+      optBox.innerHTML = '';
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn ' + colors[i];
+        b.textContent = o;
+        b.onclick = () => checkFrog(i);
+        optBox.appendChild(b);
+      });
+    }
+    function checkFrog(i) {
+      const buttons = document.querySelectorAll('#frogOptions .opt-btn');
+      if ([...buttons].some(b => b.disabled)) return;
+      buttons.forEach(b => b.disabled = true);
+      const fb = document.getElementById('frogFeedback');
+      if (i === FROG_Q[fIdx].ans) {
+        fScore += 100;
+        fb.className = 'feedback ok';
+        fb.textContent = '🐸 ¡Salto correcto! +100 pts';
+        fIdx++;
+        if (fIdx >= FROG_Q.length) {
+          document.getElementById('frogQuestion').textContent = '🎉 ¡La rana llegó a la orilla!';
+          document.getElementById('frogOptions').innerHTML = '';
+          return;
+        }
+      } else {
+        fLives--;
+        fb.className = 'feedback err';
+        fb.textContent = '💦 ¡Oops! Perdiste una vida.';
+        if (fLives <= 0) {
+          document.getElementById('frogQuestion').textContent = 'Te quedaste sin vidas. ¡Inténtalo de nuevo!';
+          document.getElementById('frogOptions').innerHTML = '';
+          return;
+        }
+      }
+      setTimeout(renderFrog, 600);
+    }
+
+    // Kahoot Evaluación Final
+    const KAHOOT_Q = [
+      { q: 'En Bolivia y Latinoamérica, ¿qué relación existe entre la Nomenclatura Clásica y la Tradicional?', opts: ['Son completamente distintas', 'Son exactamente la misma', 'Solo se usan en metales', 'No usan prefijos'], ans: 1 },
+      { q: '¿Cómo se nombra Cl2O5 en Nomenclatura IUPAC?', opts: ['Pentaóxido de dicloro', 'Pentóxido de cloro', 'Anhídrido clórico', 'Óxido de cloro (V)'], ans: 0 },
+      { q: '¿Cuál es la fórmula del anhídrido sulfúrico?', opts: ['SO', 'SO2', 'SO3', 'S2O3'], ans: 2 },
+      { q: 'El nombre Stock de CO2 es:', opts: ['Dióxido de carbono', 'Anhídrido carbónico', 'Óxido de carbono (II)', 'Óxido de carbono (IV)'], ans: 3 },
+      { q: '¿Qué prefijo usa la Nomenclatura IUPAC para 7 oxígenos en nuestros textos?', opts: ['Heptaóxido', 'Heptóxido', 'Hipoóxido', 'Peróxido'], ans: 0 },
+      { q: '¿Cuál es el nombre Clásico / Tradicional de N2O3?', opts: ['Anhídrido nítrico', 'Anhídrido nitroso', 'Trióxido de dinitrógeno', 'Óxido de nitrógeno (III)'], ans: 1 },
+      { q: 'La fórmula I2O7 corresponde a:', opts: ['Anhídrido yódico', 'Anhídrido hipoyodoso', 'Anhídrido peryódico', 'Pentaóxido de diyodo'], ans: 2 },
+      { q: 'En Nomenclatura Stock, Br2O5 se llama:', opts: ['Óxido de bromo (III)', 'Pentaóxido de dibromo', 'Anhídrido brómico', 'Óxido de bromo (V)'], ans: 3 },
+      { q: '¿Cuál es la fórmula del anhídrido cloroso?', opts: ['Cl2O3', 'Cl2O', 'Cl2O5', 'Cl2O7'], ans: 0 },
+      { q: '¿Qué elementos forman un anhídrido u óxido ácido?', opts: ['Metal + Oxígeno', 'No metal + Oxígeno', 'Metal + Hidrógeno', 'No metal + Hidrógeno'], ans: 1 }
+    ];
+    let kIdx = 0, kScore = 0, kTime = 15, kInterval = null, kAnswered = false;
+    function startKahoot() {
+      kIdx = 0; kScore = 0;
+      document.getElementById('kahootStart').style.display = 'none';
+      document.getElementById('kahootResult').style.display = 'none';
+      document.getElementById('kahootPlay').style.display = 'block';
+      showKahootQ();
+    }
+    function showKahootQ() {
+      clearInterval(kInterval);
+      kTime = 15;
+      kAnswered = false;
+      const q = KAHOOT_Q[kIdx];
+      document.getElementById('kQNum').textContent = `Pregunta ${kIdx + 1} / ${KAHOOT_Q.length}`;
+      document.getElementById('kScore').textContent = `Puntos: ${kScore}`;
+      document.getElementById('kQuestion').textContent = q.q;
+      document.getElementById('kFeedback').className = 'feedback';
+      document.getElementById('kTimer').textContent = `⏱️ ${kTime}s`;
+      document.getElementById('kTimerBar').style.width = '100%';
+      const colors = ['c-red', 'c-blue', 'c-amber', 'c-green'];
+      const box = document.getElementById('kOptions');
+      box.innerHTML = '';
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn ' + colors[i];
+        b.textContent = o;
+        b.onclick = () => answerKahoot(i);
+        box.appendChild(b);
+      });
+      kInterval = setInterval(() => {
+        kTime--;
+        document.getElementById('kTimer').textContent = `⏱️ ${kTime}s`;
+        document.getElementById('kTimerBar').style.width = (kTime / 15 * 100) + '%';
+        if (kTime <= 0) {
+          clearInterval(kInterval);
+          answerKahoot(-1);
+        }
+      }, 1000);
+    }
+    function answerKahoot(choice) {
+      if (kAnswered) return;
+      kAnswered = true;
+      clearInterval(kInterval);
+      const q = KAHOOT_Q[kIdx];
+      const fb = document.getElementById('kFeedback');
+      document.querySelectorAll('#kOptions .opt-btn').forEach(b => b.disabled = true);
+      if (choice === q.ans) {
+        const gained = 100 + kTime * 10;
+        kScore += gained;
+        fb.className = 'feedback ok';
+        fb.textContent = `✅ ¡Correcto! +${gained} puntos`;
+      } else {
+        fb.className = 'feedback err';
+        fb.textContent = `❌ Respuesta correcta: ${q.opts[q.ans]}`;
+      }
+      setTimeout(() => {
+        kIdx++;
+        if (kIdx < KAHOOT_Q.length) {
+          showKahootQ();
+        } else {
+          finishKahoot();
+        }
+      }, 1100);
+    }
+    function finishKahoot() {
+      document.getElementById('kahootPlay').style.display = 'none';
+      const res = document.getElementById('kahootResult');
+      const medal = kScore >= 1800 ? '🥇' : (kScore >= 1200 ? '🥈' : '🥉');
+      res.innerHTML = `
+        <div class="score-banner">
+          <div class="medal">${medal}</div>
+          <h2>¡Evaluación Completada!</h2>
+          <p style="font-size:1.25rem; font-weight:800; margin:8px 0;">Puntaje final: ${kScore} puntos</p>
+          <p style="margin-bottom:16px;">Sigue practicando la nomenclatura de anhídridos.</p>
+          <button class="btn" type="button" onclick="startKahoot()">Volver a jugar</button>
+        </div>
+      `;
+      res.style.display = 'block';
+    }
+
+    // Inicializar
+    renderTable();
+    drawWheel();
+    initMatching();
+    initBoxes();
+    initFrog();
+  </script>
+</body>
+</html>
